@@ -1,7 +1,7 @@
 from setuptools import setup, find_packages
 
 setup(
-    name="outlier_library",  # name on PyPI
+    name="outlier_library",
     version="0.1.0",
     author="Irene Betsy D",
     author_email="betsydnicholraja@gmail.com",
@@ -12,8 +12,14 @@ setup(
     packages=find_packages(),
     classifiers=[
         "Programming Language :: Python :: 3",
-        "License :: OSI Approved :: MIT License",  # or Apache
+        "License :: OSI Approved :: Apache Software License",
         "Operating System :: OS Independent",
     ],
     python_requires='>=3.7',
+    keywords="outlier detection data preprocessing analytics",
+    project_urls={
+        "Bug Tracker": "https://github.com/irenebetsy/outlier_library/issues",
+        "Documentation": "https://github.com/irenebetsy/outlier_library#readme",
+        "Source Code": "https://github.com/irenebetsy/outlier_library",
+    },
 )
