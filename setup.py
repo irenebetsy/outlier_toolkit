@@ -8,7 +8,7 @@ setup(
     description="A Python library for identifying and handling outliers",
     long_description=open("README.md", "r", encoding="utf-8").read(),
     long_description_content_type="text/markdown",
-    url="https://github.com/yourusername/outlier_library",
+    url="https://github.com/irenebetsy/outlier_library",
     packages=find_packages(),
     classifiers=[
         "Programming Language :: Python :: 3",
