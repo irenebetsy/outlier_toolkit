@@ -15,7 +15,7 @@
   <img alt="Dependencies" src="https://img.shields.io/badge/dependencies-0-brightgreen">
   <a href="./LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Apache%202.0-blue"></a>
 </p>
-## 📦 PyPI: [https://pypi.org/project/outlier-toolkit/](https://pypi.org/project/outlier-toolkit/)
+
 <p align="center">
   <a href="#-install">Install</a> ·
   <a href="#-30-second-tour">Tour</a> ·
@@ -29,8 +29,9 @@
 ---
 
 <p align="center">
+  <b>📦 Explore Outlier Toolkit on PyPI</b><br>
   <a href="https://pypi.org/project/outlier-toolkit/">
-    <img src="https://img.shields.io/badge/View_on-PyPI-blue?style=for-the-badge&logo=pypi&logoColor=white" alt="View on PyPI">
+    https://pypi.org/project/outlier-toolkit/
   </a>
 </p>
 
