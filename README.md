@@ -28,6 +28,14 @@
 
 ---
 
+<p align="center">
+  <a href="https://pypi.org/project/outlier-toolkit/">
+    <img src="https://img.shields.io/badge/View_on-PyPI-blue?style=for-the-badge&logo=pypi&logoColor=white" alt="View on PyPI">
+  </a>
+</p>
+
+---
+
 ## ✨ Why Outlier Toolkit?
 
 One stray value (a typo, a sensor glitch, a `500` among `12`s) can wreck an average, a chart or a model. Outlier Toolkit gives you the whole **detect → handle → transform** workflow in one tiny package.
