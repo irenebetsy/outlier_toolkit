@@ -219,6 +219,9 @@ custom_binning(data)
 
 Every function in one runnable file.
 
+<details>
+<summary><b>Click to expand</b></summary>
+
 ```python
 from outlier.i_outlier.Zscore import detect_outliers_zscore
 from outlier.i_outlier.IQR import detect_outliers_iqr
@@ -269,6 +272,8 @@ print(eq_freq_bin(numeric_data[:]))
 print("\n=== Binning (Outlier-aware) ===")
 print(custom_binning(numeric_data[:]))
 ```
+
+</details>
 
 ---
 
