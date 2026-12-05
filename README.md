@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://pypi.org/"><img alt="PyPI" src="https://img.shields.io/pypi/v/outlier-toolkit?color=blue&label=PyPI"></a>
+  <a href="https://pypi.org/project/outlier-toolkit/"><img alt="PyPI" src="https://img.shields.io/pypi/v/outlier-toolkit?color=blue&label=PyPI"></a>
   <a href="https://pypi.org/project/outlier-toolkit/"><img alt="Python" src="https://img.shields.io/pypi/pyversions/outlier-toolkit?label=python"></a>
   <a href="https://pypi.org/project/outlier-toolkit/"><img alt="Downloads" src="https://img.shields.io/pypi/dm/outlier-toolkit?label=downloads"></a>
   <img alt="Dependencies" src="https://img.shields.io/badge/dependencies-0-brightgreen">
@@ -25,8 +25,6 @@
   <a href="#-api-reference">API</a> ·
   <a href="#-good-to-know">Good to know</a>
 </p>
-
-
 
 <p align="center">
   <a href="https://pypi.org/project/outlier-toolkit/">
@@ -59,7 +57,7 @@ One stray value (a typo, a sensor glitch, a `500` among `12`s) can wreck an aver
 pip install outlier-toolkit
 ```
 
-Requires **Python 3.7+**. That's it.
+Requires **Python 3.7+**. No external libraries needed.
 
 > **Heads-up:** the package is *installed* as `outlier-toolkit` but *imported* as `outlier`.
 
@@ -136,7 +134,7 @@ Same data, five strategies:
 from outlier.outlierTech.remove import remove_outliers
 from outlier.outlierTech.replace import replace_outliers
 from outlier.outlierTech.winsorization.standard import winsorize_standard
-from outlier.outlierTech.winsorization.adaptive import winsorize_inliers
+from outlier.outlierTech.winsorization.adaptive import winsorize_inliers, winsorize_quartiles
 
 data = [1, 2, 85, 95, 65, 75, 53, 67, 87, 89, 93, 1001, 1027, 3018]
 
@@ -144,6 +142,7 @@ remove_outliers(data)            # → [85, 95, 65, 75, 53, 67, 87, 89, 93]
 replace_outliers(data)           # → [87, 87, 85, 95, 65, 75, 53, 67, 87, 89, 93, 87, 87, 87]
 winsorize_standard(data)         # → [1, 2, 85, 95, 65, 75, 53, 67, 87, 89, 93, 1001, 1027, 1027]
 winsorize_inliers(data)          # → [53, 53, 85, 95, 65, 75, 53, 67, 87, 89, 93, 95, 95, 95]
+winsorize_quartiles(data)        # → [65, 65, 85, 95, 65, 75, 65, 67, 87, 89, 93, 95, 95, 95]
 ```
 
 | Strategy | What happens to an outlier | Keeps dataset size? | Best for |
@@ -162,6 +161,20 @@ replace_outliers(data, method="Zscore")   # → [1, 2, 85, 95, 65, 75, 53, 67, 8
 ```
 
 > 🧠 **Smart replacement.** For numbers, `replace_outliers` picks the **mean** when the data is roughly symmetric and the **median** when it's skewed (using Pearson's skewness, `3·(mean − median) / std`, with a cutoff of 0.5). You don't have to choose.
+
+### 🔤 Categorical data
+
+`replace_outliers` works on text categories too. Every category except the most frequent one is treated as an outlier and replaced by the **mode**.
+
+```python
+from outlier.outlierTech.replace import replace_outliers
+
+categories = ["Male", "Female", "Male", "Male", "Unknown", "Unknown", "Other"]
+
+replace_outliers(categories)    # "Male" is the mode, so every other category becomes "Male"
+```
+
+> ⚠️ Use this deliberately: on data with several legitimate categories it will collapse them into one.
 
 ---
 
@@ -202,6 +215,68 @@ custom_binning(data)
 
 ---
 
+## 🧪 Full demo script
+
+Every function in one runnable file.
+
+<details>
+<summary><b>Click to expand</b></summary>
+
+```python
+from outlier.i_outlier.Zscore import detect_outliers_zscore
+from outlier.i_outlier.IQR import detect_outliers_iqr
+from outlier.outlierTech.remove import remove_outliers
+from outlier.outlierTech.replace import replace_outliers
+from outlier.outlierTech.winsorization.standard import winsorize_standard
+from outlier.outlierTech.winsorization.adaptive import winsorize_quartiles, winsorize_inliers
+from outlier.outlierGroup.binning import eq_width_bin, eq_freq_bin, custom_binning
+
+# Sample test data
+numeric_data = [1, 2, 85, 95, 65, 75, 53, 67, 87, 89, 93, 1001, 1027, 3018]
+categorical_data = ["Male", "Female", "Male", "Male", "Unknown", "Unknown", "Other"]
+
+# Detection
+print("=== Z-score Detection ===")
+print(detect_outliers_zscore(numeric_data))
+
+print("\n=== IQR Detection ===")
+print(detect_outliers_iqr(numeric_data))
+
+# Handling
+print("\n=== Remove Outliers ===")
+print(remove_outliers(numeric_data, method="IQR"))
+
+print("\n=== Replace Outliers (numeric) ===")
+print(replace_outliers(numeric_data, method="IQR"))
+
+print("\n=== Replace Outliers (categorical) ===")
+print(replace_outliers(categorical_data, method="IQR"))
+
+# Winsorization
+print("\n=== Winsorization (Standard 5%) ===")
+print(winsorize_standard(numeric_data[:]))
+
+print("\n=== Winsorization (Quartiles) ===")
+print(winsorize_quartiles(numeric_data[:]))
+
+print("\n=== Winsorization (Inliers) ===")
+print(winsorize_inliers(numeric_data[:]))
+
+# Binning
+print("\n=== Binning (Equal Width) ===")
+print(eq_width_bin(numeric_data[:]))
+
+print("\n=== Binning (Equal Frequency) ===")
+print(eq_freq_bin(numeric_data[:]))
+
+print("\n=== Binning (Outlier-aware) ===")
+print(custom_binning(numeric_data[:]))
+```
+
+</details>
+
+---
+
 ## 📚 API reference
 
 ### Detection
@@ -233,7 +308,7 @@ Caps values below the `percentile` and above the `1 − percentile` position of 
 - **Returns:** a new list of the same length. Fewer than 4 values returns a copy.
 
 #### `winsorize_inliers(data)`
-Replaces low outliers with the smallest inlier and high outliers with the largest inlier (IQR fences).
+Replaces low outliers with the smallest inlier and high outliers with the largest inlier (IQR fences). This is the "map outliers to the nearest inlier" method.
 - **Returns:** a new list of the same length.
 
 #### `winsorize_quartiles(data)`
@@ -309,6 +384,6 @@ Released under the **Apache License 2.0**. See [LICENSE](./LICENSE).
 ---
 
 <p align="center">
-  Made with 🧡 by <a href="https://github.com/irenebetsy"><b>Betsy D</b></a><br>
+  Made with 🧡 by <a href="https://github.com/irenebetsy"><b>Irene Betsy D</b></a><br>
   If Outlier Toolkit saved you an afternoon, a ⭐ on <a href="https://github.com/irenebetsy/outlier_library">GitHub</a> means a lot!
 </p>
