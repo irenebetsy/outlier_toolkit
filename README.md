@@ -13,7 +13,7 @@
   <a href="https://pypi.org/project/outlier-toolkit/"><img alt="Python" src="https://img.shields.io/pypi/pyversions/outlier-toolkit?label=python"></a>
   <a href="https://pypi.org/project/outlier-toolkit/"><img alt="Downloads" src="https://img.shields.io/pypi/dm/outlier-toolkit?label=downloads"></a>
   <img alt="Dependencies" src="https://img.shields.io/badge/dependencies-0-brightgreen">
-  <a href="./LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Apache%202.0-blue"></a>
+  <a href="https://github.com/irenebetsy/outlier_library/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Apache%202.0-blue"></a>
 </p>
 
 <p align="center">
@@ -219,9 +219,6 @@ custom_binning(data)
 
 Every function in one runnable file.
 
-<details>
-<summary><b>Click to expand</b></summary>
-
 ```python
 from outlier.i_outlier.Zscore import detect_outliers_zscore
 from outlier.i_outlier.IQR import detect_outliers_iqr
@@ -272,8 +269,6 @@ print(eq_freq_bin(numeric_data[:]))
 print("\n=== Binning (Outlier-aware) ===")
 print(custom_binning(numeric_data[:]))
 ```
-
-</details>
 
 ---
 
@@ -349,7 +344,7 @@ A few behaviours worth knowing in the current release (v0.1.3):
 | **Z-score on identical values** | If every value is the same, the standard deviation is 0 and a `ZeroDivisionError` is raised. |
 | **Small samples** | With 10 or fewer values, Z-score at the default threshold can never flag anything. Use IQR or lower the threshold. |
 | **Categorical replacement** | Every category except the most frequent is treated as an outlier and replaced by the mode, so use it deliberately. |
-| **`method=`** | Use exactly `"IQR"` or `"Zscore"` (case-sensitive). |
+| **`method=`** | Use exactly `"IQR"` or `"Zscore"` (case-sensitive). Any other value is not validated: `remove_outliers` returns an empty list and `replace_outliers` returns the data unchanged. |
 
 ---
 
@@ -379,7 +374,7 @@ python test_outlier.py     # runs every function on sample data
 
 ## 📜 License
 
-Released under the **Apache License 2.0**. See [LICENSE](./LICENSE).
+Released under the **Apache License 2.0**. See [LICENSE](https://github.com/irenebetsy/outlier_library/blob/main/LICENSE).
 
 ---
 
