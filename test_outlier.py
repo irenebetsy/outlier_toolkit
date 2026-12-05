@@ -48,8 +48,8 @@ print(winsorize_inliers(numeric_data[:]))
 print("\n=== Binning (Equal Width Binning) ===")
 print(eq_width_bin(numeric_data[:]))
 
-print("\n=== Binning (Equal Width Binning) ===")
+print("\n=== Binning (Equal Frequency Binning) ===")
 print(eq_freq_bin(numeric_data[:]))
 
-print("\n=== Binning (Equal Width Binning) ===")
+print("\n=== Binning (Custom Binning) ===")
 print(custom_binning(numeric_data[:]))
