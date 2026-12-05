@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://pypi.org/project/outlier-toolkit/"><img alt="PyPI" src="https://img.shields.io/pypi/v/outlier-toolkit?color=blue&label=PyPI"></a>
+  <a href="https://pypi.org/"><img alt="PyPI" src="https://img.shields.io/pypi/v/outlier-toolkit?color=blue&label=PyPI"></a>
   <a href="https://pypi.org/project/outlier-toolkit/"><img alt="Python" src="https://img.shields.io/pypi/pyversions/outlier-toolkit?label=python"></a>
   <a href="https://pypi.org/project/outlier-toolkit/"><img alt="Downloads" src="https://img.shields.io/pypi/dm/outlier-toolkit?label=downloads"></a>
   <img alt="Dependencies" src="https://img.shields.io/badge/dependencies-0-brightgreen">
@@ -26,6 +26,8 @@
   <a href="#-good-to-know">Good to know</a>
 </p>
 
+---
+## 📦 PyPI: https://pypi.org/project/outlier-toolkit/
 ---
 
 ## ✨ Why Outlier Toolkit?
