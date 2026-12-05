@@ -3,7 +3,7 @@
 A **standalone Python library** for detecting, handling, and transforming outliers in numeric and categorical data.  
 No external dependencies required.
 
-##📦 PyPI: https://pypi.org/project/outlier-toolkit/
+## 📦 PyPI: https://pypi.org/project/outlier-toolkit/
 
 ---
 
