@@ -26,12 +26,12 @@
   <a href="#-good-to-know">Good to know</a>
 </p>
 
----
+
 
 <p align="center">
-  <b>📦 Explore Outlier Toolkit on PyPI</b><br>
   <a href="https://pypi.org/project/outlier-toolkit/">
-    https://pypi.org/project/outlier-toolkit/
+    <img alt="Explore Outlier Toolkit on PyPI"
+         src="https://img.shields.io/badge/Explore%20on%20PyPI-outlier--toolkit-3775A9?style=for-the-badge&logo=pypi&logoColor=white">
   </a>
 </p>
 
